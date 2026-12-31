@@ -1,0 +1,81 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Setup for the plots later on */
+5          proc princomp data = sashelp.iris out = iris_pca;
+6          	var SepalLength SepalWidth PetalLength PetalWidth;
+7          run;
+NOTE: Eigenvalues of the Correlation Matrix:
+NOTE:   Prin1: Eigenvalue=3.046344  Proportion=0.7616  Cumulative=0.7616
+NOTE:   Prin2: Eigenvalue=0.806771  Proportion=0.2017  Cumulative=0.9633
+NOTE:   Prin3: Eigenvalue=0.130168  Proportion=0.0325  Cumulative=0.9958
+NOTE:   Prin4: Eigenvalue=0.016718  Proportion=0.0042  Cumulative=1.0000
+NOTE: Eigenvectors:
+NOTE:   Variable          Prin1      Prin2      Prin3      Prin4
+NOTE:   Sepal Length (mm)    0.478085    0.550354   -0.673865   -0.120214
+NOTE:   Sepal Width (mm)   -0.370997    0.832842    0.401490    0.086841
+NOTE:   Petal Length (mm)    0.566678    0.031962    0.290729    0.770280
+NOTE:   Petal Width (mm)    0.559171    0.049634    0.547894   -0.620223
+NOTE: Number of Observations: 100
+NOTE: Analysis based on Correlation Matrix
+NOTE: The data set WORK.IRIS_PCA has 100 observations and 9 variables.
+NOTE: PROCEDURE PRINCOMP used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+8
+9          proc distance data = sashelp.iris method = EUCLID out = iris_dist;
+10         	var interval(SepalLength SepalWidth PetalLength PetalWidth / std = STD);
+11         run;
+NOTE: The data set WORK.IRIS_DIST has 100 observations and 100 variables.
+NOTE: PROCEDURE DISTANCE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+12
+13         proc iml;
+14         	use work.iris_dist;
+15         	read all var _ALL_ into x;
+16         	y = ( remove(vech(X), cusum( 1 || (ncol(X):2) )) )`;
+17         	create iris_dist2 from y[colname = 'y'];
+18         	append from y;
+19         	close work.iris_dist;
+20         quit;
+
+NOTE: PROCEDURE IML used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21
+22         /* Generate the plots */
+23         /* iris PCA scores */
+24         proc sgplot data = iris_pca;
+25         	title height = 2.5 font = 'Cambria Math' 'iris';
+26         	histogram Prin1 / fillattrs = (color = "CX445694");
+27         	xaxis label = 'First Principal Component Score' labelattrs = (Family = Cambria Size = 16);
+28         	yaxis label = 'Percent' labelattrs = (Family = Cambria Size = 16);
+29         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.03 seconds
+      
+
+30
+31         /* iris pairwise distances */
+32         proc sgplot data = iris_dist2;
+33         	title height = 2.5 font = 'Cambria Math' 'iris';
+34         	histogram y / fillattrs = (color = "CXA23A2E");
+35         	xaxis label = 'Pairwise Distance' labelattrs = (Family = Cambria Size = 16);
+36         	yaxis label = 'Percent' labelattrs = (Family = Cambria Size = 16);
+37         run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
