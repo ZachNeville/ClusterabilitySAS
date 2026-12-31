@@ -1,0 +1,134 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Create data sets to be used in the examples */
+5
+6          /* 2d normals, 1 cluster */
+7          data normals1;
+8          	call streaminit(1234);
+9          	do i = 1 to 150;
+10         		x = rand('normal', 0, 1);
+11         		y = rand('normal', 4, 1);
+12         		color = "CX445694";
+13         		output;
+14         	end;
+15         	drop i;
+16         run;
+
+NOTE: The data set WORK.NORMALS1 has 150 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17         /* 2d normals, 2 clusters close but not overlapping */
+18         data normals2;
+19         	call streaminit(1234);
+20         	do i = 1 to 75;
+21         		x = rand('normal', -3, 1);
+22         		y = rand('normal', -2, 1);
+23         		color = "CX445694";
+24         		output;
+25         		x = rand('normal', 1, 1);
+26         		y = rand('normal', 1, 1);
+27         		color = "CXA23A2E";
+28         		output;
+29         	end;
+30         	drop i;
+31         run;
+
+NOTE: The data set WORK.NORMALS2 has 150 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32         /* 2d normals, 3 clusters pretty far apart */
+33         data normals3;
+34         	call streaminit(1234);
+35         	do i = 1 to 50;
+36         		x = rand('normal', 3, 1);
+37         		y = rand('normal', 0, 1);
+38         		color = "CX445694";
+39         		output;
+40         		x = rand('normal', 0, 1);
+41         		y = rand('normal', 3, 1);
+42         		color = "CXA23A2E";
+43         		output;
+44         		x = rand('normal', 3, 1);
+45         		y = rand('normal', 6, 1);
+46         		color = "CX01665E";
+47         		output;
+48         	end;
+49         	drop i;
+50         run;
+
+NOTE: The data set WORK.NORMALS3 has 150 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         /* normals1 */
+52         ods graphics / attrpriority=none;
+NOTE: ODS Graphics is ON (format=SVG).
+53         proc sgplot data = normals1 noautolegend;
+54         	title height = 2.5 font = 'Cambria Math' 'normals1';
+55         	styleattrs
+56         		datacolors = (CX445694 CXA23A2E CX01665E)
+57         		datasymbols = (star circle triangle);
+58         	xaxis label = "x" labelattrs = (Family = Cambria Size = 16);
+59         	yaxis label = "y" labelattrs = (Family = Cambria Size = 16);
+60         	scatter x = x y = y / group = color markerattrs = (size = 10);
+61         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.04 seconds
+      
+
+62         ods graphics / reset = attrpriority;
+NOTE: ODS Graphics is ON (format=SVG).
+63
+64         /* normals2 */
+65         ods graphics / attrpriority=none;
+NOTE: ODS Graphics is ON (format=SVG).
+66         proc sgplot data = normals2 noautolegend;
+67         	title height = 2.5 font = 'Cambria Math' 'normals2';
+68         	styleattrs
+69         		datacolors = (CX445694 CXA23A2E CX01665E)
+70         		datasymbols = (star circle triangle);
+71         	xaxis label = "x" labelattrs = (Family = Cambria Size = 16);
+72         	yaxis label = "y" labelattrs = (Family = Cambria Size = 16);
+73         	scatter x = x y = y / group = color markerattrs = (size = 10);
+74         run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+75         ods graphics / reset = attrpriority;
+NOTE: ODS Graphics is ON (format=SVG).
+76
+77         /* normals3 */
+78         ods graphics / attrpriority=none;
+NOTE: ODS Graphics is ON (format=SVG).
+79         proc sgplot data = normals3 noautolegend;
+80         	title height = 2.5 font = 'Cambria Math' 'normals3';
+81         	styleattrs
+82         		datacolors = (CX445694 CXA23A2E CX01665E)
+83         		datasymbols = (star circle triangle);
+84         	xaxis label = "x" labelattrs = (Family = Cambria Size = 16);
+85         	yaxis label = "y" labelattrs = (Family = Cambria Size = 16);
+86         	scatter x = x y = y / group = color markerattrs = (size = 10);
+87         run;
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+88         ods graphics / reset = attrpriority;
+NOTE: ODS Graphics is ON (format=SVG).

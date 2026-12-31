@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_plots_iris_pca_distance",
+  "source_file": "plots.sas",
+  "source_blob_sha": "05d08847b9925108a885057c0b31968648806acf",
+  "source_commit": "3303d328544ef949b02192ec769244c722054b78",
+  "notes": "Line ranges of plots.sas run byte-identical (data steps, princomp/distance/iml, sgplot); sashelp.iris capped at 100 rows by autoexec obs=100; G3D steps omitted."
+}

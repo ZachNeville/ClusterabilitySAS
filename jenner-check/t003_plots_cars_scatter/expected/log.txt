@@ -1,0 +1,34 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* cars. From base R software. Original source: Ezekiel, M. (1930) Methods of Correlation Analysis. Wiley. */
+5          data cars;
+6          	input speed dist @@;
+7          	datalines;
+13         	;
+14         run;
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.CARS has 50 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15         /* cars */
+16         proc sgplot data = cars noautolegend;
+17         	title height = 2.5 font = 'Cambria Math' 'cars';
+18         	styleattrs
+19         		datacolors = (CX445694 CXA23A2E CX01665E)
+20         		datasymbols = (star circle plus);
+21         	xaxis label = "speed" labelattrs = (Family = Cambria Size = 16);
+22         	yaxis label = "dist" labelattrs = (Family = Cambria Size = 16);
+23         	scatter x = speed y = dist / markerattrs = (symbol = star size = 10);
+24         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.04 seconds
+      
+

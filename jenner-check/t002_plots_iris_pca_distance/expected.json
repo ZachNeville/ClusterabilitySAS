@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-31T00:00:00Z",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "IRIS_PCA has 100 observations and 9 variables",
+    "IRIS_DIST has 100 observations and 100 variables"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

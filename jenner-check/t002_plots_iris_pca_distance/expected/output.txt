@@ -1,0 +1,40 @@
+                                                   The Jenner System             08:59 Thursday, December 31, 2026     1
+
+                                                 The PRINCOMP Procedure
+
+                                                 Observations       100
+                                                 Variables            4
+
+                                                   Simple Statistics                      
+
+                                        SepalLength   SepalWidth  PetalLength   PetalWidth
+
+                              Mean      54.71000000  30.99000000  28.61000000  7.860000000
+                              StD        6.41698346   4.78738874  14.49548519  5.651530587
+
+                                                   Correlation Matrix                               
+
+                                                    SepalLength  SepalWidth  PetalLength  PetalWidth
+
+                    SepalLength  Sepal Length (mm)       1.0000     -0.2059       0.8125      0.7896
+                    SepalWidth   Sepal Width (mm)       -0.2059      1.0000      -0.6027     -0.5709
+                    PetalLength  Petal Length (mm)       0.8125     -0.6027       1.0000      0.9793
+                    PetalWidth   Petal Width (mm)        0.7896     -0.5709       0.9793      1.0000
+
+                                     Eigenvalues of the Correlation Matrix          
+
+                                      Eigenvalue  Difference  Proportion  Cumulative
+
+                                   1  3.04634365  2.23957299      0.7616      0.7616
+                                   2  0.80677066  0.67660310      0.2017      0.9633
+                                   3  0.13016757  0.11344945      0.0325      0.9958
+                                   4  0.01671812                  0.0042      1.0000
+
+                                                      Eigenvectors                             
+
+                                                            Prin1     Prin2     Prin3     Prin4
+
+                         SepalLength  Sepal Length (mm)  0.478085  0.550354  -.673865  -.120214
+                         SepalWidth   Sepal Width (mm)   -.370997  0.832842  0.401490  0.086841
+                         PetalLength  Petal Length (mm)  0.566678  0.031962  0.290729  0.770280
+                         PetalWidth   Petal Width (mm)   0.559171  0.049634  0.547894  -.620223
